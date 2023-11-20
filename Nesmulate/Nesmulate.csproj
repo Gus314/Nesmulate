@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Instructions\LoadStore\" />
+    <Folder Include="Instructions\Logical\" />
+    <Folder Include="Instructions\Arithmetic\" />
+    <Folder Include="Instructions\IncDec\" />
+    <Folder Include="Instructions\JumpCall\" />
+    <Folder Include="Instructions\Calls\" />
+    <Folder Include="Instructions\Branches\" />
+    <Folder Include="Instructions\System\" />
+    <Folder Include="Instructions\Shifts\" />
+    <Folder Include="Instructions\Stack\" />
+    <Folder Include="Instructions\Register\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.TestPlatform.TestHost" Version="17.8.0" />
+    <PackageReference Include="MSTest" Version="3.1.1" />
+  </ItemGroup>
+
+</Project>

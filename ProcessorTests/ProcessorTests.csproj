@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+
+    <Platforms>AnyCPU;x64</Platforms>
+
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="3.1.2" />
+    <PackageReference Include="Microsoft.TestPlatform.TestHost" Version="17.8.0" />
+    <PackageReference Include="MSTest" Version="3.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nesmulate\Nesmulate.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Instructions\Arithmetic\" />
+    <Folder Include="Instructions\Branches\" />
+    <Folder Include="Instructions\Calls\" />
+    <Folder Include="Instructions\IncDec\" />
+    <Folder Include="Instructions\JumpCall\" />
+    <Folder Include="Instructions\LoadStore\" />
+    <Folder Include="Instructions\Logical\" />
+    <Folder Include="Instructions\Register\" />
+    <Folder Include="Instructions\Shifts\" />
+    <Folder Include="Instructions\Stack\" />
+    <Folder Include="Instructions\System\" />
+  </ItemGroup>
+
+</Project>
