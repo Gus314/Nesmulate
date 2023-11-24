@@ -1,16 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
     public class ImplicitAddressing : AddressResolver
     {
-        public override unsafe byte* ResolveAddress()
+        public override GCHandle ResolveAddress()
         {
-            throw new NotImplementedException();
+            // Nothing to do.
+            return GCHandle.Alloc(null);
         }
     }
 }

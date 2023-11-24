@@ -1,7 +1,9 @@
-﻿namespace Nesmulate.Addressing
+﻿using System.Runtime.InteropServices;
+
+namespace Nesmulate.Addressing
 {
     public abstract class AddressResolver
     {
-        public abstract unsafe byte* ResolveAddress();
+        public abstract GCHandle ResolveAddress();
     }
 }

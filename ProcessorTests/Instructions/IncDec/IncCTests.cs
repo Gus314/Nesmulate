@@ -23,7 +23,7 @@ namespace ProcessorTests.Instructions.IncDec
         {
             cpu.Memory.Entries[0] = 0xFF;
 
-            var increment = new IncC();
+            // TODO: Implement tests. var increment = new IncC();
 
         }
 

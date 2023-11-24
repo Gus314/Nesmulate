@@ -1,16 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
-    public class AccumulatorAddressing : AddressResolver
+    public unsafe class AccumulatorAddressing : AddressResolver
     {
-        public override unsafe byte* ResolveAddress()
+        private Registers registers;
+
+        public AccumulatorAddressing(Registers registers)
         {
-            throw new NotImplementedException();
+            this.registers = registers;
+        }
+
+        public override GCHandle ResolveAddress()
+        {
+            return GCHandle.Alloc(registers.Accumulator, GCHandleType.Pinned);
         }
     }
 }

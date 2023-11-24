@@ -8,6 +8,10 @@ namespace Nesmulate.Instructions.IncDec
 {
     public class IncC : Instruction
     {
+        public IncC(Registers registers) : base(registers)
+        {
+        }
+
         public override void Execute()
         {
             throw new NotImplementedException();

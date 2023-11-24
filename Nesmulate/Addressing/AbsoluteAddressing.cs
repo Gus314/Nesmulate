@@ -1,16 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
     public class AbsoluteAddressing : AddressResolver
     {
-        public override unsafe byte* ResolveAddress()
+        private ushort address;
+        private Memory memory;
+
+        public AbsoluteAddressing(UInt16 address, Memory memory)
         {
-            throw new NotImplementedException();
+            this.address = address;
+            this.memory = memory;
+        }
+
+        public override GCHandle ResolveAddress()
+        {
+            return GCHandle.Alloc(memory.Entries[address], GCHandleType.Pinned);
         }
     }
 }

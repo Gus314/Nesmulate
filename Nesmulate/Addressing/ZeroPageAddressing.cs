@@ -1,16 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
     public class ZeroPageAddressing : AddressResolver
     {
-        public override unsafe byte* ResolveAddress()
+        private byte address;
+        private Memory memory;
+
+        public ZeroPageAddressing(byte address, Memory memory)
         {
-            throw new NotImplementedException();
+            this.address = address;
+            this.memory = memory;
+        }
+
+        public override GCHandle ResolveAddress()
+        {
+            return GCHandle.Alloc(memory.Entries[address], GCHandleType.Pinned);
         }
     }
 }
