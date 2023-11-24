@@ -1,5 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nesmulate;
+using Nesmulate.Enums;
 using Nesmulate.Instructions.StatusChanges;
 
 namespace ProcessorTests.Instructions.StatusChanges

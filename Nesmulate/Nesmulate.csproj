@@ -9,10 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Instructions\LoadStore\" />
     <Folder Include="Instructions\Logical\" />
     <Folder Include="Instructions\Arithmetic\" />
-    <Folder Include="Instructions\IncDec\" />
     <Folder Include="Instructions\JumpCall\" />
     <Folder Include="Instructions\Calls\" />
     <Folder Include="Instructions\Branches\" />

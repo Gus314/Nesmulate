@@ -8,6 +8,7 @@ namespace Nesmulate
 {
     public class CPU
     {
-        Registers Registers { get; set; }
+        public Registers Registers { get; set; }
+        public Memory Memory { get; set; }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace Nesmulate.Instructions.StatusChanges
+﻿using Nesmulate.Enums;
+
+namespace Nesmulate.Instructions.StatusChanges
 {
     public class ClearDecimalMode : Instruction
     {

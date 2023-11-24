@@ -27,9 +27,7 @@
     <Folder Include="Instructions\Arithmetic\" />
     <Folder Include="Instructions\Branches\" />
     <Folder Include="Instructions\Calls\" />
-    <Folder Include="Instructions\IncDec\" />
     <Folder Include="Instructions\JumpCall\" />
-    <Folder Include="Instructions\LoadStore\" />
     <Folder Include="Instructions\Logical\" />
     <Folder Include="Instructions\Register\" />
     <Folder Include="Instructions\Shifts\" />

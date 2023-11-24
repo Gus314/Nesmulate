@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using Nesmulate;
+using Nesmulate.Enums;
 using Nesmulate.Instructions.StatusChanges;
 
 Registers r = new Registers();
