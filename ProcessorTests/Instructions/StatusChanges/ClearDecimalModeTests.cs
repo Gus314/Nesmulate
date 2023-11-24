@@ -1,5 +1,5 @@
 using Nesmulate;
-using Nesmulate.Instructions;
+using Nesmulate.Enums;
 using Nesmulate.Instructions.StatusChanges;
 
 namespace ProcessorTests.Instructions.StatusChanges
