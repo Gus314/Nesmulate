@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nesmulate.Instructions.IncDec
+﻿namespace Nesmulate.Instructions.IncDec
 {
-    internal class IncX
+    public class IncX: Instruction
     {
+        private Registers registers;
+
+        public IncX(Registers registers, ) : base(registers){}
+
+        public override void Execute()
+        {
+            registers.XIndex = registers.XIndex++;
+            registers.UpdateZeroNegative(registers.XIndex);
+        }
     }
 }

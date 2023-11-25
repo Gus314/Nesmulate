@@ -1,20 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Nesmulate.Addressing;
 
 namespace Nesmulate.Instructions.IncDec
 {
     public class IncC : Instruction
     {
-        public IncC(Registers registers) : base(registers)
+        private Registers registers;
+        private AddressResolver addressResolver;
+
+        public IncC(Registers registers, AddressResolver addressResolver) : base(registers) 
         {
+            this.addressResolver = addressResolver;
         }
 
         public override void Execute()
         {
-            throw new NotImplementedException();
+            var address = addressResolver.ResolveAddress();
+            unsafe
+            {
+                byte* c = (byte*)address.AddrOfPinnedObject();
+                (*c)++;
+                registers.UpdateZeroNegative(*c);
+            }
         }
     }
 }
