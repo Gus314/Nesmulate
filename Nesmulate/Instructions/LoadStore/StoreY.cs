@@ -19,7 +19,6 @@ namespace Nesmulate.Instructions.LoadStore
             {
                 byte* storageLocation = (byte*)addressHandle.AddrOfPinnedObject();
                 *storageLocation = registers.YIndex;
-                registers.UpdateZeroNegative(registers.YIndex);
             }
         }
     }
