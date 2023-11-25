@@ -1,12 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Nesmulate.Addressing;
 
 namespace Nesmulate.Instructions.LoadStore
 {
-    internal class LoadX
+    public class LoadX: Instruction
     {
+        private Registers registers;
+        private AddressResolver addressResolver;
+
+        public LoadX(Registers registers, AddressResolver addressResolver) : base(registers)
+        {
+            this.addressResolver = addressResolver;
+        }
+
+        public override void Execute()
+        {
+            var addressHandle = addressResolver.ResolveAddress();
+            byte loadedByte = (byte)addressHandle.Target;
+            registers.XIndex = loadedByte;
+            registers.UpdateZeroNegative(loadedByte);
+        }
     }
 }
