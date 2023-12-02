@@ -24,15 +24,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Instructions\Arithmetic\" />
-    <Folder Include="Instructions\Branches\" />
-    <Folder Include="Instructions\Calls\" />
-    <Folder Include="Instructions\JumpCall\" />
-    <Folder Include="Instructions\Logical\" />
-    <Folder Include="Instructions\Register\" />
-    <Folder Include="Instructions\Shifts\" />
-    <Folder Include="Instructions\Stack\" />
-    <Folder Include="Instructions\System\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Arithmetic\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Branches\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Calls\" />
+    <Folder Include="ProcessorUnitTests\Instructions\JumpCall\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Logical\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Register\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Shifts\" />
+    <Folder Include="ProcessorUnitTests\Instructions\Stack\" />
+    <Folder Include="ProcessorUnitTests\Instructions\System\" />
   </ItemGroup>
 
 </Project>
