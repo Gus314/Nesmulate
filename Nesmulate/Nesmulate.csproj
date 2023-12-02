@@ -15,7 +15,6 @@
     <Folder Include="Instructions\Calls\" />
     <Folder Include="Instructions\Branches\" />
     <Folder Include="Instructions\System\" />
-    <Folder Include="Instructions\Shifts\" />
   </ItemGroup>
 
   <ItemGroup>
