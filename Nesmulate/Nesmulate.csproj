@@ -18,7 +18,6 @@
     <Folder Include="Instructions\System\" />
     <Folder Include="Instructions\Shifts\" />
     <Folder Include="Instructions\Stack\" />
-    <Folder Include="Instructions\Register\" />
   </ItemGroup>
 
   <ItemGroup>

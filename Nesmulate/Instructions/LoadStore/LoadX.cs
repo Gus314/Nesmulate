@@ -4,7 +4,6 @@ namespace Nesmulate.Instructions.LoadStore
 {
     public class LoadX: Instruction
     {
-        private Registers registers;
         private AddressResolver addressResolver;
 
         public LoadX(Registers registers, AddressResolver addressResolver) : base(registers)
@@ -16,8 +15,8 @@ namespace Nesmulate.Instructions.LoadStore
         {
             var addressHandle = addressResolver.ResolveAddress();
             byte loadedByte = (byte)addressHandle.Target;
-            registers.XIndex = loadedByte;
-            registers.UpdateZeroNegative(loadedByte);
+            Registers.XIndex = loadedByte;
+            Registers.UpdateZeroNegative(loadedByte);
         }
     }
 }

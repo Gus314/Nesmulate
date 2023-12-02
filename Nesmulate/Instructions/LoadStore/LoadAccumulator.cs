@@ -4,7 +4,6 @@ namespace Nesmulate.Instructions.LoadStore
 {
     public class LoadAccumulator : Instruction
     {
-        private Registers registers;
         private AddressResolver addressResolver;
 
         public LoadAccumulator(Registers registers, AddressResolver addressResolver): base(registers)
@@ -16,8 +15,8 @@ namespace Nesmulate.Instructions.LoadStore
         {
             var addressHandle = addressResolver.ResolveAddress();
             byte loadedByte = (byte) addressHandle.Target;
-            registers.Accumulator = loadedByte;
-            registers.UpdateZeroNegative(loadedByte);
+            Registers.Accumulator = loadedByte;
+            Registers.UpdateZeroNegative(loadedByte);
         }
     }
 }

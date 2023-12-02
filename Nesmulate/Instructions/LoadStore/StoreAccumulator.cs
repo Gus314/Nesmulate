@@ -9,7 +9,6 @@ namespace Nesmulate.Instructions.LoadStore
 {
     public class StoreAccumulator: Instruction
     {
-        private Registers registers;
         private AddressResolver addressResolver;
 
         public StoreAccumulator(Registers registers, AddressResolver addressResolver) : base(registers)
@@ -23,7 +22,7 @@ namespace Nesmulate.Instructions.LoadStore
             unsafe
             {
                 byte* storageLocation = (byte*) addressHandle.AddrOfPinnedObject();
-                *storageLocation = registers.Accumulator;
+                *storageLocation = Registers.Accumulator;
             }
         }
     }

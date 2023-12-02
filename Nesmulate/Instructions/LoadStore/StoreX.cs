@@ -4,7 +4,6 @@ namespace Nesmulate.Instructions.LoadStore
 {
     public class StoreX : Instruction
     {
-        private Registers registers;
         private AddressResolver addressResolver;
 
         public StoreX(Registers registers, AddressResolver addressResolver) : base(registers)
@@ -18,7 +17,7 @@ namespace Nesmulate.Instructions.LoadStore
             unsafe
             {
                 byte* storageLocation = (byte*)addressHandle.AddrOfPinnedObject();
-                *storageLocation = registers.XIndex;
+                *storageLocation = Registers.XIndex;
             }
         }
     }

@@ -4,7 +4,6 @@ namespace Nesmulate.Instructions.IncDec
 {
     public class IncC : Instruction
     {
-        private Registers registers;
         private AddressResolver addressResolver;
 
         public IncC(Registers registers, AddressResolver addressResolver) : base(registers) 
@@ -19,7 +18,7 @@ namespace Nesmulate.Instructions.IncDec
             {
                 byte* c = (byte*)address.AddrOfPinnedObject();
                 (*c)++;
-                registers.UpdateZeroNegative(*c);
+                Registers.UpdateZeroNegative(*c);
             }
         }
     }

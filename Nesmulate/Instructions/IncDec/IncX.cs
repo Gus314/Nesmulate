@@ -2,14 +2,12 @@
 {
     public class IncX: Instruction
     {
-        private Registers registers;
-
-        public IncX(Registers registers, ) : base(registers){}
+        public IncX(Registers registers) : base(registers){}
 
         public override void Execute()
         {
-            registers.XIndex = registers.XIndex++;
-            registers.UpdateZeroNegative(registers.XIndex);
+            Registers.XIndex = Registers.XIndex++;
+            Registers.UpdateZeroNegative(Registers.XIndex);
         }
     }
 }
