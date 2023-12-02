@@ -10,13 +10,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Instructions\JumpCall\" />
-    <Folder Include="Instructions\Calls\" />
-    <Folder Include="Instructions\Branches\" />
-    <Folder Include="Instructions\System\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.TestPlatform.TestHost" Version="17.8.0" />
     <PackageReference Include="MSTest" Version="3.1.1" />
   </ItemGroup>
