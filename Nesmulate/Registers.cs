@@ -21,5 +21,22 @@ namespace Nesmulate
             Status |= (lastResult == 0) ? Status.Zero : ~Status.Zero;
             Status |= (lastResult > 127) ? Status.Negative : ~Status.Negative;  // 7th bit == 1.
         }
+
+        public override string ToString()
+        {
+            var result = string.Empty;
+
+            var l0 = "<Registers>\n";
+            var l1 = "ProgramCounter = " + ProgramCounter + "\n"; 
+            var l2 = "StackCounter = " + StackPointer + "\n";
+            var l3 = "Status = " + Status + "\n";
+            var l4 = "Accumulator = " + Accumulator + "\n";
+            var l5 = "XIndex = " + XIndex + "\n";
+            var l6 = "YIndex = " + YIndex + "\n";
+            var l7 = "</Registers>\n";
+
+            result += l0 += l1 += l2 += l3 += l4 += l5 += l6 += l7;
+            return result;
+        }
     }
 }

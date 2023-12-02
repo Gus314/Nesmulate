@@ -60,7 +60,6 @@ namespace Nesmulate
                     {
                         Console.WriteLine("Instruction executed.");
                         Console.WriteLine(Registers);
-                        Console.WriteLine(Memory);
                     }
                 }
                 else
