@@ -19,6 +19,7 @@ namespace Nesmulate.Instructions.IncDec
                 byte* c = (byte*)address.AddrOfPinnedObject();
                 (*c)++;
                 Registers.UpdateZeroNegative(*c);
+                address.Free();
             }
         }
     }
