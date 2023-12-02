@@ -14,6 +14,7 @@
             // TODO: Overflow and underflow of stack instructions.
             Registers.Accumulator = memory.Entries[Registers.StackPointer];
             Registers.StackPointer -= 1;
+            Registers.UpdateZeroNegative(Registers.Accumulator);
         }
     }
 }
