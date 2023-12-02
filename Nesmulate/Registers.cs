@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.Win32;
-using Nesmulate.Enums;
+﻿using Nesmulate.Enums;
 
 namespace Nesmulate
 {
@@ -14,6 +8,8 @@ namespace Nesmulate
         // PCL
         // PCH
         public byte StackPointer { get; set; }
+        // TODO: Validity of StackPointer?
+
         public Status Status { get; set; }
         public byte Accumulator { get; set; }
         public byte XIndex { get; set; }
