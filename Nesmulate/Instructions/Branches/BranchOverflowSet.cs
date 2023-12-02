@@ -3,11 +3,11 @@ using Nesmulate.Enums;
 
 namespace Nesmulate.Instructions.IncDec
 {
-    public class BranchZeroClear : Instruction
+    public class BranchOverflowSet : Instruction
     {
         private AddressResolver addressResolver;
 
-        public BranchZeroClear(Registers registers, AddressResolver addressResolver) : base(registers)
+        public BranchOverflowSet(Registers registers, AddressResolver addressResolver) : base(registers)
         {
             this.addressResolver = addressResolver;
         }
@@ -18,7 +18,7 @@ namespace Nesmulate.Instructions.IncDec
             unsafe
             {
                 byte* c = (byte*)address.AddrOfPinnedObject();
-                var branch = Registers.Status.HasFlag(Status.Zero);
+                var branch = Registers.Status.HasFlag(Status.Overflow);
 
                 if (branch)
                 {

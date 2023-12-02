@@ -25,7 +25,6 @@ namespace Nesmulate.Instructions.JumpCall
                 memory.Entries[Registers.StackPointer] = (byte) returnAddress;
                 Registers.StackPointer += 1;
 
-
                 Registers.ProgramCounter = *c; // TODO: Need a way of retrieving C502 memory address?
                 address.Free();
             }
