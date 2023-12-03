@@ -1,4 +1,6 @@
-﻿using Nesmulate.Processing.InstructionReading;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting.Logging;
+using Nesmulate.Processing.InstructionReading;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing
 {
@@ -58,14 +60,14 @@ namespace Nesmulate.Processing
                     nextInstruction.Value.Execute();
                     if (DumpInfo)
                     {
-                        Console.WriteLine("Instruction executed.");
-                        Console.WriteLine(Registers);
+                        NesLogger.Log("Instruction executed.");
+                        NesLogger.Log(Registers.ToString());
                     }
                 }
                 else
                 {
                     // TODO: Read up on expected behaviour.
-                    Console.WriteLine("Unable to read next instruction. Terminating");
+                    NesLogger.Log("Unable to read next instruction. Terminating");
                     break;
                 }
             }

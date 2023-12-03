@@ -5,7 +5,7 @@ VisualStudioVersion = 17.4.33103.184
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Nesmulate", "Nesmulate\Nesmulate.csproj", "{E10A810D-6E23-4D27-9166-E2575122A736}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ProcessorTests", "ProcessorTests\ProcessorTests.csproj", "{7E52BBF9-27BD-468F-9E55-3884998ED8BB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NesTests", "ProcessorTests\NesTests.csproj", "{7E52BBF9-27BD-468F-9E55-3884998ED8BB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

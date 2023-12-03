@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+
+    <Platforms>AnyCPU;x64</Platforms>
+
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="3.1.2" />
+    <PackageReference Include="Microsoft.TestPlatform.TestHost" Version="17.8.0" />
+    <PackageReference Include="MSTest" Version="3.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nesmulate\Nesmulate.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Arithmetic\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Branches\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Calls\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\JumpCall\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Logical\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Register\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Shifts\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Stack\" />
+    <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\System\" />
+  </ItemGroup>
+
+</Project>

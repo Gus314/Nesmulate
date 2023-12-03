@@ -1,6 +1,6 @@
 ﻿using Nesmulate.Enums;
-using Nesmulate.Instructions.StatusChanges;
 using Nesmulate.Processing.Addressing;
+using Nesmulate.Processing.Instructions.StatusChanges;
 
 namespace Nesmulate.Processing.Instructions.Arithmetic
 {

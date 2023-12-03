@@ -23,7 +23,7 @@ namespace Nesmulate.Processing.InstructionReading
             }
             else
             {
-                Console.WriteLine("Reached end of instructions");
+                NesLogger.Log("Reached end of instructions");
                 return new Optional<Instruction>();
             }
         }

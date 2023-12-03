@@ -1,5 +1,4 @@
 ﻿using Nesmulate.Enums;
-using Nesmulate.Instructions.StatusChanges;
 using Nesmulate.Processing.Addressing;
 
 namespace Nesmulate.Processing.Instructions.Arithmetic
