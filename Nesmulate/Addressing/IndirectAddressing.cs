@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nesmulate.Addressing
+﻿namespace Nesmulate.Addressing
 {
     public class IndirectAddressing : AddressResolver
     {
@@ -20,7 +13,14 @@ namespace Nesmulate.Addressing
 
         public override nint ResolveAddress()
         {
-            return 0;
+            unsafe
+            {
+                fixed (byte* entriesP = memory.Entries)
+                {
+                    var indirectedAddress = *(entriesP + address);                    
+                    return (nint)(entriesP + indirectedAddress);
+                }
+            }
         }
     }
 }

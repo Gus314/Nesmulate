@@ -1,4 +1,6 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Net;
+using System;
+using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
@@ -13,7 +15,13 @@ namespace Nesmulate.Addressing
 
         public override nint ResolveAddress()
         {
-            return 0;
+            unsafe
+            {
+                fixed (byte* acc = registers.accumulator)
+                {
+                    return (nint)(acc);
+                }
+            }
         }
     }
 }

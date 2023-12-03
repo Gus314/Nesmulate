@@ -17,7 +17,13 @@ namespace Nesmulate.Addressing
 
         public override nint ResolveAddress()
         {
-            return 0;
+            unsafe
+            {
+                fixed (byte* entriesP = memory.Entries)
+                {
+                    return (nint)(entriesP + address + registers.XIndex);
+                }
+            }
         }
     }
 }

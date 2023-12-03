@@ -11,7 +11,8 @@ namespace Nesmulate
         // TODO: Validity of StackPointer?
 
         public Status Status { get; set; }
-        public byte Accumulator { get; set; }
+        public byte[] accumulator = new byte[1]; // Required for low-level work.
+        public byte Accumulator { get { return accumulator[0]; } set { accumulator[0] = value; } }
         public byte XIndex { get; set; }
         public byte YIndex { get; set; }
 
