@@ -1,10 +1,13 @@
 ﻿using Nesmulate.Processing.Addressing;
 using Nesmulate.Processing.Instructions;
 using Nesmulate.Processing.Instructions.Arithmetic;
+using Nesmulate.Processing.Instructions.IncDec;
+using Nesmulate.Processing.Instructions.JumpCall;
 using Nesmulate.Processing.Instructions.LoadStore;
 using Nesmulate.Processing.Instructions.Logical;
 using Nesmulate.Processing.Instructions.Shifts;
 using Nesmulate.Processing.Instructions.StatusChanges;
+using Nesmulate.Processing.Instructions.System;
 using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.InstructionReading
@@ -26,9 +29,9 @@ namespace Nesmulate.Processing.InstructionReading
             var opcode = memory.Entries[start];
             var arg0 = memory.Entries[start + 1];
             var arg1 = memory.Entries[start + 2];
- 
+
             // TODO: Cycle count per instruction..
-            switch(opcode)
+            switch (opcode)
             {
                 case 0x69:
                 case 0x65:
@@ -38,17 +41,11 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x79:
                 case 0x61:
                 case 0x71:
-                    {
-                        return AddWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return AddWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xD8:
-                    {
-                        return ClearDecimalMode.BuildFromBytes(registers);
-                    }
+                    return ClearDecimalMode.BuildFromBytes(registers);
                 case 0x78:
-                    {
-                        return SetInterruptDisable.BuildFromBytes(registers);
-                    }
+                    return SetInterruptDisable.BuildFromBytes(registers);
                 case 0xA9:
                 case 0xA5:
                 case 0xB5:
@@ -57,30 +54,22 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0xB9:
                 case 0xA1:
                 case 0xB1:
-                    {
-                        return LoadAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return LoadAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xA2:
                 case 0xA6:
                 case 0xB6:
                 case 0xAE:
                 case 0xBE:
-                    {
-                        return LoadX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return LoadX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x0A:
                 case 0x06:
                 case 0x16:
                 case 0x0E:
                 case 0x1E:
-                    {
-                        return ArithmeticShiftLeft.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return ArithmeticShiftLeft.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x24:
                 case 0x2C:
-                    {
-                        return LogicalBit.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return LogicalBit.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xC9:
                 case 0xC5:
                 case 0xD5:
@@ -89,9 +78,7 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0xD9:
                 case 0xC1:
                 case 0xD1:
-                    {
-                        return CompareAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return CompareAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xE9:
                 case 0xE5:
                 case 0xF5:
@@ -100,9 +87,7 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0xF9:
                 case 0xE1:
                 case 0xF1:
-                    {
-                        return SubtractWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return SubtractWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x85:
                 case 0x95:
                 case 0x8D:
@@ -110,37 +95,27 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x99:
                 case 0x81:
                 case 0x91:
-                    {
-                        return StoreAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return StoreAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x86:
                 case 0x96:
                 case 0x8E:
-                    {
-                        return StoreX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return StoreX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x84:
                 case 0x94:
                 case 0x8C:
-                    {
-                        return StoreY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return StoreY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x6A:
                 case 0x66:
                 case 0x76:
                 case 0x6E:
                 case 0x7E:
-                    {
-                        return RotateRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return RotateRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x2A:
                 case 0x26:
                 case 0x36:
                 case 0x2E:
                 case 0x3E:
-                    {
-                        return RotateLeft.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return RotateLeft.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x09:
                 case 0x05:
                 case 0x15:
@@ -149,9 +124,7 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x19:
                 case 0x01:
                 case 0x11:
-                    {
-                        return LogicalOr.BuildFromBytes(registers, memory, opcode, arg0, arg1); 
-                    }
+                    return LogicalOr.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x49:
                 case 0x45:
                 case 0x55:
@@ -160,25 +133,50 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x59:
                 case 0x41:
                 case 0x51:
-                    {
-                        return LogicalXor.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return LogicalXor.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x4A:
                 case 0x46:
                 case 0x56:
                 case 0x4E:
                 case 0x5E:
-                    {
-                        return LogicalShiftRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
-                case 0xA0L:
-                case 0xA4L:
-                case 0xB4L:
-                case 0xACL:
-                case 0xBCL:
-                    {
-                        return LoadY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                    }
+                    return LogicalShiftRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xA0:
+                case 0xA4:
+                case 0xB4:
+                case 0xAC:
+                case 0xBC:
+                    return LoadY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xC6:
+                case 0xD6:
+                case 0xCE:
+                case 0xDE:
+                    return DecC.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xC0:
+                case 0xC4:
+                case 0xCC:
+                    return CompareYRegister.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xE0:
+                case 0xE4:
+                case 0xEC:
+                    return CompareXRegister.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xE6:
+                case 0xF6:
+                case 0xEE:
+                case 0xFE:
+                    return IncC.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x00:
+                    return null; // TODO: Break????
+                case 0x40:
+                    return ReturnFromInterrupt.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x60:
+                    return ReturnSubroutine.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x4C:
+                case 0x6C:
+                    return JumpLocation.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x20:
+                    return JumpSubroutine.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xEA:
+                    return NoOp.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 default:
                     {
                         // TODO: Implement.
