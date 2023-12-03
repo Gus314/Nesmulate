@@ -19,7 +19,7 @@ namespace Nesmulate.Instructions.Shifts
             {
                 var hadCarry = Registers.Status.HasFlag(Status.Carry);
 
-                byte* c = (byte*)address.AddrOfPinnedObject();
+                byte* c = (byte*)address;
                 var carry = (*c) % 2 == 1; // bit 0 set.
                 *c = (byte)(*c >> 1);
 
@@ -30,7 +30,7 @@ namespace Nesmulate.Instructions.Shifts
 
                 Registers.UpdateZeroNegative(*c);
 
-                address.Free();
+                
             }
 
         }

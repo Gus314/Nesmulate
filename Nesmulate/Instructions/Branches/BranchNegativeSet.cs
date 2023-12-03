@@ -17,7 +17,7 @@ namespace Nesmulate.Instructions.IncDec
             var address = addressResolver.ResolveAddress();
             unsafe
             {
-                byte* c = (byte*)address.AddrOfPinnedObject();
+                byte* c = (byte*)address;
                 var branch = Registers.Status.HasFlag(Status.Negative);
 
                 if (branch)
@@ -25,7 +25,7 @@ namespace Nesmulate.Instructions.IncDec
                     Registers.ProgramCounter += *c;
                 }
 
-                address.Free();
+                
             }
         }
     }

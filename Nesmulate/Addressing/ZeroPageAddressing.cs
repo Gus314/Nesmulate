@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using Microsoft.Win32;
+using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
@@ -13,9 +14,16 @@ namespace Nesmulate.Addressing
             this.memory = memory;
         }
 
-        public override GCHandle ResolveAddress()
+        public override nint ResolveAddress()
         {
-            return GCHandle.Alloc(memory.Entries[address], GCHandleType.Pinned);
+            unsafe
+            {
+                fixed (byte* entriesP = memory.Entries)
+                {
+                    // Prevent the address from changing before it is resolved. TODO: There is still time for this to fail.
+                    return (nint)(entriesP + address);
+                }
+            }
         }
     }
 }

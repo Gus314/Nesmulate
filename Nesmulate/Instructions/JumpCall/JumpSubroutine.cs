@@ -18,7 +18,7 @@ namespace Nesmulate.Instructions.JumpCall
             var address = addressResolver.ResolveAddress();
             unsafe
             {
-                byte* c = (byte*)address.AddrOfPinnedObject();
+                byte* c = (byte*)address;
                 var returnAddress = Registers.ProgramCounter - 1; // TODO: What about underflow?
 
                 // Push address-1 of return point onto stack.
@@ -26,7 +26,7 @@ namespace Nesmulate.Instructions.JumpCall
                 Registers.StackPointer += 1;
 
                 Registers.ProgramCounter = *c; // TODO: Need a way of retrieving C502 memory address?
-                address.Free();
+                
             }
         }
     }

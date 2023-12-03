@@ -4,10 +4,10 @@ namespace Nesmulate.Addressing
 {
     public class ImplicitAddressing : AddressResolver
     {
-        public override GCHandle ResolveAddress()
+        public override nint ResolveAddress()
         {
             // Nothing to do.
-            return GCHandle.Alloc(null);
+            return 0;
         }
     }
 }

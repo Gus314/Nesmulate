@@ -1,21 +1,26 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace Nesmulate.Addressing
 {
     public class ImmediateAddressing : AddressResolver
     {
-        private int address;
-        private Memory memory;
+        private byte value;
 
-        public ImmediateAddressing(int address, Memory memory)
+        public ImmediateAddressing(byte value)
         {
-            this.address = address;
-            this.memory = memory;
+            this.value = value;
         }
 
-        public override GCHandle ResolveAddress()
+        public override nint ResolveAddress()
         {
-            return GCHandle.Alloc(memory.Entries[address], GCHandleType.Pinned);
+            unsafe
+            {
+                fixed (byte* x = &value)
+                {
+                    return (nint) x;
+                }
+            }
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using Nesmulate;
+using Nesmulate.Addressing;
 using Nesmulate.InstructionReading;
+using Nesmulate.Instructions.IncDec;
 using Nesmulate.Instructions.StatusChanges;
 
 namespace ProcessorTests.ProcessorIntegrationTests
@@ -17,8 +19,19 @@ namespace ProcessorTests.ProcessorIntegrationTests
             cpu.Memory.Entries[0xFFFD] = 0;
             cpu.Memory.Entries[0xFFFC] = 0;
 
-            instructionReader.AddInstruction(new SetCarryFlag(cpu.Registers));
-            instructionReader.AddInstruction(new ClearCarryFlag(cpu.Registers));
+            // Set memory.
+            cpu.Memory.Entries[100] = 3;
+            cpu.Memory.Entries[200] = 5;
+
+            // Add 1.
+            var ar1 = new AbsoluteAddressing(100, cpu.Memory);
+            var add1 = new AddWithCarry(cpu.Registers, ar1);
+            instructionReader.AddInstruction(add1);
+
+            // Add 2.
+            var ar2 = new AbsoluteAddressing(200, cpu.Memory);
+            var add2 = new AddWithCarry(cpu.Registers, ar2);
+            instructionReader.AddInstruction(add2);
 
             cpu.DumpInfo = true;
             cpu.Start();

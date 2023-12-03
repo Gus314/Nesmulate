@@ -16,7 +16,7 @@ namespace Nesmulate.Instructions.LoadStore
             var addressHandle = addressResolver.ResolveAddress();
             unsafe
             {
-                byte* storageLocation = (byte*)addressHandle.AddrOfPinnedObject();
+                byte* storageLocation = (byte*)addressHandle;
                 *storageLocation = Registers.YIndex;
             }
         }

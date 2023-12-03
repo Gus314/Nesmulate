@@ -16,10 +16,10 @@ namespace Nesmulate.Instructions.IncDec
             var address = addressResolver.ResolveAddress();
             unsafe
             {
-                byte* c = (byte*)address.AddrOfPinnedObject();
+                byte* c = (byte*)address;
                 (*c)++;
                 Registers.UpdateZeroNegative(*c);
-                address.Free();
+                
             }
         }
     }

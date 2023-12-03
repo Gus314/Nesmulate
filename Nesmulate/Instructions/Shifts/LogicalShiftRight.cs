@@ -22,7 +22,7 @@ namespace Nesmulate.Instructions.Shifts
             var address = addressResolver.ResolveAddress();
             unsafe
             {
-                byte* c = (byte*)address.AddrOfPinnedObject();
+                byte* c = (byte*)address;
                 var carry = (*c) % 2 == 1; // bit 0 set.
                 *c = (byte)(*c >> 1);
                 Registers.UpdateZeroNegative(*c);
@@ -32,7 +32,7 @@ namespace Nesmulate.Instructions.Shifts
                 var newStatus = (oldStatus | carryFlag);
                 Registers.Status = newStatus;
 
-                address.Free();
+                
             }
 
         }

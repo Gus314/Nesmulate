@@ -17,7 +17,7 @@ namespace Nesmulate.Instructions.IncDec
             var address = addressResolver.ResolveAddress();
             unsafe
             {
-                byte* c = (byte*)address.AddrOfPinnedObject();
+                byte* c = (byte*)address;
 
                 var equal = Registers.YIndex == (*c);
                 var greaterThan = Registers.YIndex > (*c);
@@ -39,7 +39,7 @@ namespace Nesmulate.Instructions.IncDec
                 // TODO: Is this correct?
                 Registers.UpdateZeroNegative(Registers.YIndex);
 
-                address.Free();
+                
             }
         }
     }

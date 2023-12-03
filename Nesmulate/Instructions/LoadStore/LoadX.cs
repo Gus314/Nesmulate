@@ -13,10 +13,13 @@ namespace Nesmulate.Instructions.LoadStore
 
         public override void Execute()
         {
-            var addressHandle = addressResolver.ResolveAddress();
-            byte loadedByte = (byte)addressHandle.Target;
-            Registers.XIndex = loadedByte;
-            Registers.UpdateZeroNegative(loadedByte);
+            unsafe
+            {
+                var addressHandle = (byte*)(addressResolver.ResolveAddress());
+                byte loadedByte = (byte)(*addressHandle);
+                Registers.XIndex = loadedByte;
+                Registers.UpdateZeroNegative(loadedByte);
+            }
         }
     }
 }

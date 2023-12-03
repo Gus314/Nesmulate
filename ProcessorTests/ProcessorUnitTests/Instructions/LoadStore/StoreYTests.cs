@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ProcessorTests.ProcessorUnitTests.Instructions.LoadStore
 {
-    internal class TestLoadX
+    internal class StoreYTests
     {
     }
 }

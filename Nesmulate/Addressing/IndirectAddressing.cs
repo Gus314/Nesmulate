@@ -18,16 +18,9 @@ namespace Nesmulate.Addressing
             this.memory = memory;
         }
 
-        public override GCHandle ResolveAddress()
+        public override nint ResolveAddress()
         {
-            var indirectAddress1 = memory.Entries[address];
-            var indirectAddress2 = memory.Entries[address+1];
-            ushort leftAddress = (ushort) (indirectAddress2 | 0x0000);
-            ushort rightAddress = (ushort)(indirectAddress1 | 0x0000);
-            rightAddress = (ushort)(rightAddress >> 8);
-
-            var finalAddress = leftAddress | rightAddress; // TODO: Check ordering.
-            return GCHandle.Alloc(memory.Entries[finalAddress], GCHandleType.Pinned);
+            return 0;
         }
     }
 }

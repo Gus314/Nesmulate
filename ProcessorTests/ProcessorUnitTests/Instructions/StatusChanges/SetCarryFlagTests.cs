@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nesmulate;
+﻿using Nesmulate;
 using Nesmulate.Enums;
 using Nesmulate.Instructions.StatusChanges;
 

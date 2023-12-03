@@ -20,10 +20,19 @@ namespace Nesmulate.Addressing
             this.registers = registers;
         }
 
-        public override GCHandle ResolveAddress()
+        public override nint ResolveAddress()
         {
-            var actualAddress = (byte)(address + registers.YIndex);
-            return GCHandle.Alloc(memory.Entries[actualAddress], GCHandleType.Pinned);
+            byte indirected = memory.Entries[address];
+
+            byte indexedAddress = (byte)(indirected + registers.YIndex); // TODO: Check that this wraps.
+            unsafe
+            {
+                fixed (byte* entriesP = memory.Entries)
+                {
+                    // Prevent the address from changing before it is resolved. TODO: There is still time for this to fail.
+                    return (nint)(entriesP + indexedAddress);
+                }
+            }
         }
     }
 }

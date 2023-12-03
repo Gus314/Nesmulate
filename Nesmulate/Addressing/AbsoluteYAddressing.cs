@@ -15,10 +15,9 @@ namespace Nesmulate.Addressing
             this.registers = registers;
         }
 
-        public override GCHandle ResolveAddress()
+        public override nint ResolveAddress()
         {
-            var indexedAddress = address + registers.YIndex;
-            return GCHandle.Alloc(memory.Entries[indexedAddress], GCHandleType.Pinned);
+            return 0;
         }
     }
 }
