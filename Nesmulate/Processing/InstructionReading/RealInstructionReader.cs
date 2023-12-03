@@ -2,6 +2,8 @@
 using Nesmulate.Processing.Instructions;
 using Nesmulate.Processing.Instructions.Arithmetic;
 using Nesmulate.Processing.Instructions.LoadStore;
+using Nesmulate.Processing.Instructions.Logical;
+using Nesmulate.Processing.Instructions.Shifts;
 using Nesmulate.Processing.Instructions.StatusChanges;
 using Nesmulate.Utilities;
 
@@ -28,8 +30,14 @@ namespace Nesmulate.Processing.InstructionReading
             // TODO: Cycle count per instruction..
             switch(opcode)
             {
-                // Note: Multiple opcodes depending on address mode.
-                case 72:
+                case 0x69:
+                case 0x65:
+                case 0x75:
+                case 0x6D:
+                case 0x7D:
+                case 0x79:
+                case 0x61:
+                case 0x71:
                     {
                         return AddWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                     }
@@ -37,13 +45,139 @@ namespace Nesmulate.Processing.InstructionReading
                     {
                         return ClearDecimalMode.BuildFromBytes(registers);
                     }
-                case 120:
+                case 0x78:
                     {
                         return SetInterruptDisable.BuildFromBytes(registers);
                     }
-                case 173:
+                case 0xA9:
+                case 0xA5:
+                case 0xB5:
+                case 0xAD:
+                case 0xBD:
+                case 0xB9:
+                case 0xA1:
+                case 0xB1:
                     {
                         return LoadAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0xA2:
+                case 0xA6:
+                case 0xB6:
+                case 0xAE:
+                case 0xBE:
+                    {
+                        return LoadX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x0A:
+                case 0x06:
+                case 0x16:
+                case 0x0E:
+                case 0x1E:
+                    {
+                        return ArithmeticShiftLeft.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x24:
+                case 0x2C:
+                    {
+                        return LogicalBit.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0xC9:
+                case 0xC5:
+                case 0xD5:
+                case 0xCD:
+                case 0xDD:
+                case 0xD9:
+                case 0xC1:
+                case 0xD1:
+                    {
+                        return CompareAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0xE9:
+                case 0xE5:
+                case 0xF5:
+                case 0xED:
+                case 0xFD:
+                case 0xF9:
+                case 0xE1:
+                case 0xF1:
+                    {
+                        return SubtractWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x85:
+                case 0x95:
+                case 0x8D:
+                case 0x9D:
+                case 0x99:
+                case 0x81:
+                case 0x91:
+                    {
+                        return StoreAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x86:
+                case 0x96:
+                case 0x8E:
+                    {
+                        return StoreX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x84:
+                case 0x94:
+                case 0x8C:
+                    {
+                        return StoreY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x6A:
+                case 0x66:
+                case 0x76:
+                case 0x6E:
+                case 0x7E:
+                    {
+                        return RotateRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x2A:
+                case 0x26:
+                case 0x36:
+                case 0x2E:
+                case 0x3E:
+                    {
+                        return RotateLeft.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x09:
+                case 0x05:
+                case 0x15:
+                case 0x0D:
+                case 0x1D:
+                case 0x19:
+                case 0x01:
+                case 0x11:
+                    {
+                        return LogicalOr.BuildFromBytes(registers, memory, opcode, arg0, arg1); 
+                    }
+                case 0x49:
+                case 0x45:
+                case 0x55:
+                case 0x4D:
+                case 0x5D:
+                case 0x59:
+                case 0x41:
+                case 0x51:
+                    {
+                        return LogicalXor.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0x4A:
+                case 0x46:
+                case 0x56:
+                case 0x4E:
+                case 0x5E:
+                    {
+                        return LogicalShiftRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                    }
+                case 0xA0L:
+                case 0xA4L:
+                case 0xB4L:
+                case 0xACL:
+                case 0xBCL:
+                    {
+                        return LoadY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                     }
                 default:
                     {
