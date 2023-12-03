@@ -16,7 +16,8 @@ namespace Nesmulate.Processing.InstructionReading
 
         public Optional<Instruction> Read(byte opcode, byte arg0, byte arg1, byte arg2)
         {
-            ;
+            // TODO: Implement this.
+            throw new NotImplementedException();
         }
 
         Optional<Instruction> IInstructionReader.ReadInstruction()

@@ -1,5 +1,4 @@
-﻿using Nesmulate.InstructionReading;
-using Nesmulate.Processing.InstructionReading;
+﻿using Nesmulate.Processing.InstructionReading;
 
 namespace Nesmulate.Processing
 {
