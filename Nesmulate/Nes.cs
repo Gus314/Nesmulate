@@ -41,6 +41,7 @@ namespace Nesmulate
             registers.ProgramCounter = 0x8000; // TODO: Should be reset vector.
             var instructionReader = new RealInstructionReader(memory, registers);
             cpu = new CPU(instructionReader);
+            cpu.DumpInfo = true; // TODO: Fix thid mess.
             apu = new APU();
             ppu = new PPU();
         }

@@ -5,8 +5,8 @@ namespace Nesmulate
     public class Memory
     {
         // TODO: Set memory size.
-        public byte[] Entries = new byte[66535];
-        private const int memorySize = 66535; // TODO: Check this.
+        public byte[] Entries = new byte[0xFFFF];
+        private const int memorySize = 0xFFFF; // TODO: Check this.
         private GCHandle handle; // Keeps the entries pinned in memory.
 
         public Memory()

@@ -1,4 +1,7 @@
-﻿using Nesmulate.Processing.Instructions;
+﻿using Nesmulate.Processing.Addressing;
+using Nesmulate.Processing.Instructions;
+using Nesmulate.Processing.Instructions.Arithmetic;
+using Nesmulate.Processing.Instructions.StatusChanges;
 using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.InstructionReading
@@ -14,12 +17,6 @@ namespace Nesmulate.Processing.InstructionReading
             this.registers = registers;
         }
 
-        public Optional<Instruction> Read(byte opcode, byte arg0, byte arg1, byte arg2)
-        {
-            // TODO: Implement this.
-            throw new NotImplementedException();
-        }
-
         Optional<Instruction> IInstructionReader.ReadInstruction()
         {
             var start = registers.ProgramCounter;
@@ -28,7 +25,38 @@ namespace Nesmulate.Processing.InstructionReading
             var arg1 = memory.Entries[start + 2];
             var arg2 = memory.Entries[start + 3]; // TODO: What about overflow?
 
-            return Read(opcode, arg0, arg1, arg2);
+            switch(opcode)
+            {
+                case 72:
+                    var ar = ReadAddressResolver(arg0);
+                    if(ar.HasValue)
+                    {
+                        registers.ProgramCounter += 2;
+                        return new Optional<Instruction>(new AddWithCarry(registers, ar.Value));
+                    }
+                    else
+                    {
+                        NesLogger.Log("Unable to construct AddWithCarry.");
+                        registers.ProgramCounter += 1;
+                        return new Optional<Instruction>();
+                    }
+                case 0xD8:
+                    {
+                        registers.ProgramCounter += 1;
+                        return new Optional<Instruction>(new ClearDecimalMode(registers));
+                    }
+                default:
+                    {
+                        // TODO: Implement.
+                        NesLogger.Log("RealInstructionReader::ReadInstruction - Unexpected opcode found.");
+                        return new Optional<Instruction>();
+                    }
+            }
+        }
+
+        Optional<AddressResolver> ReadAddressResolver(byte b1)
+        {
+            return new Optional<AddressResolver>();
         }
     }
 }
