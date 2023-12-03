@@ -52,16 +52,18 @@ namespace Nesmulate.Processing
             // TODO: Determine speed and read up on this.
             while (true)
             {
-                Thread.Sleep(1000 / desiredFps);
+                Thread.Sleep(1000 / desiredFps); // TODO: Remove this.
                 var nextInstruction = instructionReader.ReadInstruction();
 
                 if (nextInstruction.HasValue)
                 {
+                    // TODO: Use number of cycles.
                     nextInstruction.Value.Execute();
                     if (DumpInfo)
                     {
                         NesLogger.Log("Instruction executed.");
-                        NesLogger.Log(Registers.ToString());
+                        // TODO: Remove register logging comment.
+                        //NesLogger.Log(Registers.ToString());
                     }
                 }
                 else

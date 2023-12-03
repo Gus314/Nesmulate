@@ -14,6 +14,11 @@ namespace Nesmulate.Processing.Addressing
             this.memory = memory;
             this.registers = registers;
         }
+        public override ushort BytesUsed()
+        {
+            return 2;
+        }
+
 
         public override nint ResolveAddress()
         {

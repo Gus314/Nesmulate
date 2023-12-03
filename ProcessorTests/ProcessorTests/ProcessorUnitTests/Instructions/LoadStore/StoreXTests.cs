@@ -7,8 +7,8 @@ namespace NesTests.ProcessorTests.ProcessorUnitTests.Instructions.LoadStore
     [TestClass]
     public class StoreXTests
     {
-        private Registers registers = null;
-        private Memory memory = null;
+        private Registers registers;
+        private Memory memory;
 
         [TestInitialize]
         public void Setup()

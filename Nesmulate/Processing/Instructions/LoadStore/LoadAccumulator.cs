@@ -1,4 +1,6 @@
 ﻿using Nesmulate.Processing.Addressing;
+using Nesmulate.Processing.Instructions.Arithmetic;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.Instructions.LoadStore
 {
@@ -19,6 +21,23 @@ namespace Nesmulate.Processing.Instructions.LoadStore
                 byte loadedByte = *addressHandle;
                 Registers.Accumulator = loadedByte;
                 Registers.UpdateZeroNegative(loadedByte);
+            }
+        }
+
+
+        public static Optional<Instruction> BuildFromBytes(Registers registers, byte b1, byte b2, byte b3)
+        {
+            registers.ProgramCounter += 1;
+            var ar = ReadAddressResolver(b1, b2, b3); if (ar.HasValue)
+            {
+                registers.ProgramCounter += ar.Value.BytesUsed();
+                return new Optional<Instruction>(new LoadAccumulator(registers, ar.Value));
+            }
+            else
+            {
+                NesLogger.Log("Unable to construct LoadAccumulator.");
+                registers.ProgramCounter += 2;
+                return new Optional<Instruction>();
             }
         }
     }

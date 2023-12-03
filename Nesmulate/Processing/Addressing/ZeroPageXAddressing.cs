@@ -13,6 +13,11 @@
             this.registers = registers;
         }
 
+        public override ushort BytesUsed()
+        {
+            return 2;
+        }
+
         public override nint ResolveAddress()
         {
             byte indexedAddress = (byte)(address + registers.XIndex); // TODO: Check that this wraps.

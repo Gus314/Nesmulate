@@ -12,6 +12,11 @@
             this.address = address;
         }
 
+        public override ushort BytesUsed()
+        {
+            return 3;
+        }
+
         public override nint ResolveAddress()
         {
             unsafe

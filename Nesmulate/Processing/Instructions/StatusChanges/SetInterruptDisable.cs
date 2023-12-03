@@ -1,4 +1,5 @@
 ﻿using Nesmulate.Enums;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.Instructions.StatusChanges
 {
@@ -12,6 +13,12 @@ namespace Nesmulate.Processing.Instructions.StatusChanges
             var statusByte = (byte)Registers.Status;
             var setStatusByte = statusByte | interruptDisableByte;
             Registers.Status = (Status)setStatusByte;
+        }
+
+        public static Optional<Instruction> BuildFromBytes(Registers registers)
+        {
+            registers.ProgramCounter += 1;
+            return new Optional<Instruction>(new SetInterruptDisable(registers));
         }
     }
 }

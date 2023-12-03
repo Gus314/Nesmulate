@@ -11,6 +11,11 @@
             this.memory = memory;
         }
 
+        public override ushort BytesUsed()
+        {
+            return 2;
+        }
+
         public override nint ResolveAddress()
         {
             unsafe

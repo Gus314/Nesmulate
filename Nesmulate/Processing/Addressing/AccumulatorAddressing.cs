@@ -13,6 +13,11 @@ namespace Nesmulate.Processing.Addressing
             this.registers = registers;
         }
 
+        public override ushort BytesUsed()
+        {
+            return 1;
+        }
+
         public override nint ResolveAddress()
         {
             unsafe

@@ -1,6 +1,7 @@
 ﻿using Nesmulate.Processing.Addressing;
 using Nesmulate.Processing.Instructions;
 using Nesmulate.Processing.Instructions.Arithmetic;
+using Nesmulate.Processing.Instructions.LoadStore;
 using Nesmulate.Processing.Instructions.StatusChanges;
 using Nesmulate.Utilities;
 
@@ -24,26 +25,25 @@ namespace Nesmulate.Processing.InstructionReading
             var arg0 = memory.Entries[start + 1];
             var arg1 = memory.Entries[start + 2];
             var arg2 = memory.Entries[start + 3]; // TODO: What about overflow?
-
+ 
+            // TODO: Cycle count per instruction..
             switch(opcode)
             {
                 case 72:
-                    var ar = ReadAddressResolver(arg0);
-                    if(ar.HasValue)
                     {
-                        registers.ProgramCounter += 2;
-                        return new Optional<Instruction>(new AddWithCarry(registers, ar.Value));
-                    }
-                    else
-                    {
-                        NesLogger.Log("Unable to construct AddWithCarry.");
-                        registers.ProgramCounter += 1;
-                        return new Optional<Instruction>();
+                        return AddWithCarry.BuildFromBytes(registers, arg0, arg1, arg2);
                     }
                 case 0xD8:
                     {
-                        registers.ProgramCounter += 1;
-                        return new Optional<Instruction>(new ClearDecimalMode(registers));
+                        return ClearDecimalMode.BuildFromBytes(registers);
+                    }
+                case 120:
+                    {
+                        return SetInterruptDisable.BuildFromBytes(registers);
+                    }
+                case 173:
+                    {
+                        return LoadAccumulator.BuildFromBytes(registers, arg0, arg1, arg2);
                     }
                 default:
                     {
@@ -52,11 +52,6 @@ namespace Nesmulate.Processing.InstructionReading
                         return new Optional<Instruction>();
                     }
             }
-        }
-
-        Optional<AddressResolver> ReadAddressResolver(byte b1)
-        {
-            return new Optional<AddressResolver>();
         }
     }
 }

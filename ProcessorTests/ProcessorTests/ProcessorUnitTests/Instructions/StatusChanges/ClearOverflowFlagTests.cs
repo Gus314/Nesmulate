@@ -8,7 +8,7 @@ namespace NesTests.ProcessorTests.ProcessorUnitTests.Instructions.StatusChanges
     [TestClass]
     public class ClearOverflowFlagTests
     {
-        private Registers registers = null;
+        private Registers registers;
 
         [TestInitialize]
         public void Setup()

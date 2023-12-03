@@ -1,4 +1,6 @@
 ﻿using Nesmulate.Enums;
+using Nesmulate.Processing.Instructions.Arithmetic;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.Instructions.StatusChanges
 {
@@ -16,6 +18,12 @@ namespace Nesmulate.Processing.Instructions.StatusChanges
                 var clearedStatusByte = statusByte & clearedDecimalModeByte;
                 Registers.Status = (Status)clearedStatusByte;
             }
+        }
+
+        public static Optional<Instruction> BuildFromBytes(Registers registers)
+        {
+            registers.ProgramCounter += 1;
+            return new Optional<Instruction>(new ClearDecimalMode(registers));
         }
     }
 }
