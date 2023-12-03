@@ -1,4 +1,4 @@
-﻿using Nesmulate;
+﻿using Nesmulate.Processing;
 
 namespace ProcessorTests.ProcessorUnitTests.Instructions.IncDec
 {
