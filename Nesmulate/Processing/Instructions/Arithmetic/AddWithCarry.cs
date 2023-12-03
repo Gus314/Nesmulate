@@ -14,10 +14,10 @@ namespace Nesmulate.Processing.Instructions.Arithmetic
             this.addressResolver = addressResolver;
         }
 
-        public static Optional<Instruction> BuildFromBytes(Registers registers, byte b1, byte b2, byte b3)
+        public static Optional<Instruction> BuildFromBytes(Registers registers, Memory memory, byte opcode, byte b1, byte b2)
         {
             registers.ProgramCounter += 1;
-            var ar = ReadAddressResolver(b1, b2, b3); if (ar.HasValue)
+            var ar = ReadAddressResolver(registers, memory, opcode, b1, b2); if (ar.HasValue)
             {
                 registers.ProgramCounter += ar.Value.BytesUsed();
                 return new Optional<Instruction>(new AddWithCarry(registers, ar.Value));

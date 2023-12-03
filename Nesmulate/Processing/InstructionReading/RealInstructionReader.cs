@@ -24,14 +24,14 @@ namespace Nesmulate.Processing.InstructionReading
             var opcode = memory.Entries[start];
             var arg0 = memory.Entries[start + 1];
             var arg1 = memory.Entries[start + 2];
-            var arg2 = memory.Entries[start + 3]; // TODO: What about overflow?
  
             // TODO: Cycle count per instruction..
             switch(opcode)
             {
+                // Note: Multiple opcodes depending on address mode.
                 case 72:
                     {
-                        return AddWithCarry.BuildFromBytes(registers, arg0, arg1, arg2);
+                        return AddWithCarry.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                     }
                 case 0xD8:
                     {
@@ -43,7 +43,7 @@ namespace Nesmulate.Processing.InstructionReading
                     }
                 case 173:
                     {
-                        return LoadAccumulator.BuildFromBytes(registers, arg0, arg1, arg2);
+                        return LoadAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                     }
                 default:
                     {
