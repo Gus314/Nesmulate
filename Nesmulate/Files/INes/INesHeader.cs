@@ -16,8 +16,8 @@ namespace Nesmulate.Files.INes
         {
             // TODO: Verify. 
             // TODO: Implement flags.
-            PrgRomSize = data[3];
-            ChrRomSize = data[4];
+            PrgRomSize = data[4];
+            ChrRomSize = data[5];
         }
 
         public static Optional<INesHeader> Build(byte[] data)

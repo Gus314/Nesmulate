@@ -203,12 +203,10 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x68: return PullStackAccumulator.BuildFromBytes(registers, memory);
                 case 0x08: return PushStatusStack.BuildFromBytes(registers, memory);
                 case 0x28: return PullStackStatus.BuildFromBytes(registers, memory);
-                //                    BPL(Branch on PLus)           case 0x10: TODO: Required??
-                //                  BMI(Branch on MInus)          case 0x30:TODO: Required??
-                //                BNE(Branch on Not Equal)      case 0xD0:TODO: Required??
-                //              BEQ(Branch on EQual)          case 0xF0:TODO: Required??
-
-
+                case 0x10: return BranchOnPlus.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x30: return BranchOnMinus.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xD0: return BranchIfNotEqual.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0xF0: return BranchIfEqual.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 default:
                     {
                         // TODO: Implement.

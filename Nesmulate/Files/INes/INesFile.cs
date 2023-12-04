@@ -29,7 +29,7 @@ namespace Nesmulate.Files.iNES
         }
         private bool HasTrainer => TrainerBitSet(header.Flags6);
         public int PrgRomStart => (HasTrainer) ? 528 : 16;
-        public int PrgRomEnd => PrgRomStart + header.PrgRomSize;
+        public int PrgRomEnd => PrgRomStart + (header.PrgRomSize * 16384);
 
         private static byte[] GetFileBytes()
         {

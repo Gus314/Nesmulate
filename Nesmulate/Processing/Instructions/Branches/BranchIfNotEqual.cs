@@ -1,0 +1,47 @@
+﻿using Nesmulate.Enums;
+using Nesmulate.Processing.Addressing;
+using Nesmulate.Utilities;
+
+namespace Nesmulate.Processing.Instructions.Branches
+{
+    public class BranchIfNotEqual : Instruction
+    {
+        private AddressResolver addressResolver;
+
+        public BranchIfNotEqual(Registers registers, AddressResolver addressResolver) : base(registers)
+        {
+            this.addressResolver = addressResolver;
+        }
+
+        public static Optional<Instruction> BuildFromBytes(Registers registers, Memory memory, byte opcode, byte b1, byte b2)
+        {
+
+            var ar = ReadAddressResolver(registers, memory, opcode, b1, b2); if (ar.HasValue)
+            {
+                registers.ProgramCounter += ar.Value.BytesUsed();
+                return new Optional<Instruction>(new BranchIfNotEqual(registers, ar.Value));
+            }
+            else
+            {
+                NesLogger.Log("Unable to construct BranchIfNotEqual.");
+                registers.ProgramCounter += 2;
+                return new Optional<Instruction>();
+            }
+        }
+
+        public override void Execute()
+        {
+            var address = addressResolver.ResolveAddress();
+            unsafe
+            {
+                byte* c = (byte*)address;
+                var branch = !Registers.Status.HasFlag(Status.Zero);
+
+                if (branch)
+                {
+                    Registers.ProgramCounter += *c;
+                }
+            }
+        }
+    }
+}
