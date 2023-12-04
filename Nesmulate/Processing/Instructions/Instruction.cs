@@ -142,7 +142,13 @@ namespace Nesmulate.Processing.Instructions
                         resolver = new IndirectIndexedAddressing(b1, memory, registers);
                         break;
                     }
-                case 0xFF: // TODO: ??
+                case 0xFF:
+                case 0x10:
+                case 0xD0:
+                case 0x30:
+                case 0x50:
+                case 0x70:
+                case 0xF0:
                     {
                         resolver = new RelativeAddressing(b1, memory, registers);
                         break;
