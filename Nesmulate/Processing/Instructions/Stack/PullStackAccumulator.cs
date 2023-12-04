@@ -1,4 +1,7 @@
-﻿namespace Nesmulate.Processing.Instructions.Stack
+﻿using Nesmulate.Processing.Instructions.StatusChanges;
+using Nesmulate.Utilities;
+
+namespace Nesmulate.Processing.Instructions.Stack
 {
     public class PullStackAccumulator : Instruction
     {
@@ -9,6 +12,11 @@
             this.memory = memory;
         }
 
+        public static Optional<Instruction> BuildFromBytes(Registers registers, Memory memory)
+        {
+            registers.ProgramCounter += 1;
+            return new Optional<Instruction>(new PullStackAccumulator(registers, memory));
+        }
         public override void Execute()
         {
             // TODO: Overflow and underflow of stack instructions.

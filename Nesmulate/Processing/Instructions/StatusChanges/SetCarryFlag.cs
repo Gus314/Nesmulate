@@ -1,4 +1,5 @@
 ﻿using Nesmulate.Enums;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.Instructions.StatusChanges
 {
@@ -6,6 +7,11 @@ namespace Nesmulate.Processing.Instructions.StatusChanges
     {
         public SetCarryFlag(Registers registers) : base(registers) { }
 
+        public static Optional<Instruction> BuildFromBytes(Registers registers)
+        {
+            registers.ProgramCounter += 1;
+            return new Optional<Instruction>(new SetCarryFlag(registers));
+        }
         public override void Execute()
         {
             var carryByte = (byte)Status.Carry;

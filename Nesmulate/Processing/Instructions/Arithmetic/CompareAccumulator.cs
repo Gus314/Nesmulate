@@ -1,5 +1,7 @@
 ﻿using Nesmulate.Enums;
 using Nesmulate.Processing.Addressing;
+using Nesmulate.Processing.Instructions.LoadStore;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.Instructions.Arithmetic
 {
@@ -10,6 +12,22 @@ namespace Nesmulate.Processing.Instructions.Arithmetic
         public CompareAccumulator(Registers registers, AddressResolver addressResolver) : base(registers)
         {
             this.addressResolver = addressResolver;
+        }
+
+        public static Optional<Instruction> BuildFromBytes(Registers registers, Memory memory, byte opcode, byte b1, byte b2)
+        {
+            registers.ProgramCounter += 1;
+            var ar = ReadAddressResolver(registers, memory, opcode, b1, b2); if (ar.HasValue)
+            {
+                registers.ProgramCounter += ar.Value.BytesUsed();
+                return new Optional<Instruction>(new CompareAccumulator(registers, ar.Value));
+            }
+            else
+            {
+                NesLogger.Log("Unable to construct CompareAccumulator.");
+                registers.ProgramCounter += 2;
+                return new Optional<Instruction>();
+            }
         }
 
         public override void Execute()

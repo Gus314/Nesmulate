@@ -171,42 +171,38 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0xEE:
                 case 0xFE:
                     return IncC.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x00:
-                    return null; // TODO: Break????
-                case 0x40:
-                    return ReturnFromInterrupt.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x60:
-                    return ReturnSubroutine.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x4C:
                 case 0x6C:
                     return JumpLocation.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x20:
-                    return JumpSubroutine.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xEA:
-                    return NoOp.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x50: return BranchOverflowClear.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x20: return JumpSubroutine.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x00:
+                    return null; // TODO: Break????
+                case 0x40: return ReturnFromInterrupt.BuildFromBytes(registers, memory);
+                case 0x60: return ReturnSubroutine.BuildFromBytes(registers, memory);
+                case 0xEA: return NoOp.BuildFromBytes(registers);
+                case 0x50: return BranchOverflowClear.BuildFromBytes(registers);
                 case 0x70: return BranchOverflowSet.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x90: return BranchCarryClear.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xB0: return BranchCarrySet.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x18: return ClearCarryFlag.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x38: return SetCarryFlag.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x58: return ClearInterruptDisable.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xB8: return ClearOverflowFlag.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xF8: return SetDecimalFlag.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xAA: return TransferAccX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x8A: return TransferXAcc.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xCA: return DecX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xE8: return IncX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xA8: return TransferAccY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x98: return TransferYAcc.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x88: return DecY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xC8: return IncY.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x9A: return TransferXStack.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0xBA: return TransferStackX.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x48: return PushAccumulatorStack.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x68: return PullStackAccumulator.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x08: return PushStatusStack.BuildFromBytes(registers, memory, opcode, arg0, arg1);
-                case 0x28: return PullStackStatus.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x18: return ClearCarryFlag.BuildFromBytes(registers);
+                case 0x38: return SetCarryFlag.BuildFromBytes(registers);
+                case 0x58: return ClearInterruptDisable.BuildFromBytes(registers);
+                case 0xB8: return ClearOverflowFlag.BuildFromBytes(registers);
+                case 0xF8: return SetDecimalFlag.BuildFromBytes(registers);
+                case 0xAA: return TransferAccX.BuildFromBytes(registers);
+                case 0x8A: return TransferXAcc.BuildFromBytes(registers);
+                case 0xCA: return DecX.BuildFromBytes(registers);
+                case 0xE8: return IncX.BuildFromBytes(registers);
+                case 0xA8: return TransferAccY.BuildFromBytes(registers);
+                case 0x98: return TransferYAcc.BuildFromBytes(registers);
+                case 0x88: return DecY.BuildFromBytes(registers);
+                case 0xC8: return IncY.BuildFromBytes(registers);
+                case 0x9A: return TransferXStack.BuildFromBytes(registers);
+                case 0xBA: return TransferStackX.BuildFromBytes(registers);
+                case 0x48: return PushAccumulatorStack.BuildFromBytes(registers, memory);
+                case 0x68: return PullStackAccumulator.BuildFromBytes(registers, memory);
+                case 0x08: return PushStatusStack.BuildFromBytes(registers, memory);
+                case 0x28: return PullStackStatus.BuildFromBytes(registers, memory);
                 //                    BPL(Branch on PLus)           case 0x10: TODO: Required??
                 //                  BMI(Branch on MInus)          case 0x30:TODO: Required??
                 //                BNE(Branch on Not Equal)      case 0xD0:TODO: Required??

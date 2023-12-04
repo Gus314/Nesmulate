@@ -1,5 +1,6 @@
 ﻿using Nesmulate.Enums;
 using Nesmulate.Processing.Addressing;
+using Nesmulate.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,22 @@ namespace Nesmulate.Processing.Instructions.Shifts
         public LogicalShiftRight(Registers registers, AddressResolver addressResolver) : base(registers)
         {
             this.addressResolver = addressResolver;
+        }
+
+        public static Optional<Instruction> BuildFromBytes(Registers registers, Memory memory, byte opcode, byte b1, byte b2)
+        {
+            registers.ProgramCounter += 1;
+            var ar = ReadAddressResolver(registers, memory, opcode, b1, b2); if (ar.HasValue)
+            {
+                registers.ProgramCounter += ar.Value.BytesUsed();
+                return new Optional<Instruction>(new LogicalShiftRight(registers, ar.Value));
+            }
+            else
+            {
+                NesLogger.Log("Unable to construct LogicalShiftRight.");
+                registers.ProgramCounter += 2;
+                return new Optional<Instruction>();
+            }
         }
 
         public override void Execute()

@@ -1,4 +1,5 @@
 ﻿using Nesmulate.Enums;
+using Nesmulate.Utilities;
 
 namespace Nesmulate.Processing.Instructions.StatusChanges
 {
@@ -6,6 +7,11 @@ namespace Nesmulate.Processing.Instructions.StatusChanges
     {
         public SetDecimalFlag(Registers registers) : base(registers) { }
 
+        public static Optional<Instruction> BuildFromBytes(Registers registers)
+        {
+            registers.ProgramCounter += 1;
+            return new Optional<Instruction>(new SetDecimalFlag(registers));
+        }
         public override void Execute()
         {
             var decimalModeByte = (byte)Status.DecimalMode;
