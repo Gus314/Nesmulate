@@ -1,6 +1,4 @@
-﻿using Nesmulate.Enums;
-using Nesmulate.Processing.Addressing;
-using Nesmulate.Processing.Instructions;
+﻿using Nesmulate.Processing.Instructions;
 using Nesmulate.Processing.Instructions.Arithmetic;
 using Nesmulate.Processing.Instructions.Branches;
 using Nesmulate.Processing.Instructions.IncDec;
@@ -13,9 +11,6 @@ using Nesmulate.Processing.Instructions.Stack;
 using Nesmulate.Processing.Instructions.StatusChanges;
 using Nesmulate.Processing.Instructions.System;
 using Nesmulate.Utilities;
-using Newtonsoft.Json;
-using System.Collections.Generic;
-using System.Diagnostics;
 
 namespace Nesmulate.Processing.InstructionReading
 {
@@ -147,6 +142,15 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x4E:
                 case 0x5E:
                     return LogicalShiftRight.BuildFromBytes(registers, memory, opcode, arg0, arg1);
+                case 0x29:
+                case 0x25:
+                case 0x35:
+                case 0x2D:
+                case 0x3D:
+                case 0x39:
+                case 0x21:
+                case 0x31:
+                    return LogicalAnd.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xA0:
                 case 0xA4:
                 case 0xB4:
@@ -210,7 +214,7 @@ namespace Nesmulate.Processing.InstructionReading
                 default:
                     {
                         // TODO: Implement.
-                        NesLogger.Log("RealInstructionReader::ReadInstruction - Unexpected opcode found.");
+                        NesLogger.Log("RealInstructionReader::ReadInstruction - Unexpected opcode found: " + opcode + ".");
                         return new Optional<Instruction>();
                     }
             }
