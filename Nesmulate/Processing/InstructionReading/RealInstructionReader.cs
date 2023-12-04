@@ -180,7 +180,7 @@ namespace Nesmulate.Processing.InstructionReading
                 case 0x40: return ReturnFromInterrupt.BuildFromBytes(registers, memory);
                 case 0x60: return ReturnSubroutine.BuildFromBytes(registers, memory);
                 case 0xEA: return NoOp.BuildFromBytes(registers);
-                case 0x50: return BranchOverflowClear.BuildFromBytes(registers);
+                case 0x50: return BranchOverflowClear.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x70: return BranchOverflowSet.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0x90: return BranchCarryClear.BuildFromBytes(registers, memory, opcode, arg0, arg1);
                 case 0xB0: return BranchCarrySet.BuildFromBytes(registers, memory, opcode, arg0, arg1);
