@@ -8,6 +8,39 @@ namespace NesTests.ProcessorTests.ProcessorIntegrationTests
     [TestClass]
     public class ProcessorIntegrationTests
     {
+        private void ExecutionLoop(CPU cpu)
+        {
+            // Load reset vector.
+            var upperPC = cpu.Memory.Entries[0xFFFD];
+            var lowerPC = cpu.Memory.Entries[0xFFFC];
+            cpu.Registers.ProgramCounter = (ushort)(upperPC << 8 | lowerPC);
+
+            var lastCycle = DateTime.Now.Ticks;
+
+            // TODO: Determine speed and read up on this.
+            while (true)
+            {
+                var clockSpeed = 21.477272e6; // NTSC MHZ.
+                var timeDelta = (1.0 / clockSpeed);
+                var tps = TimeSpan.TicksPerSecond;
+                var tickWait = (long)(timeDelta * tps);
+
+                var nextCycle = DateTime.Now.Ticks > (lastCycle + tickWait);
+                if (!nextCycle)
+                {
+                    continue;
+                }
+
+                cpu.CycleCPU();
+                lastCycle = DateTime.Now.Ticks; // Run after not before cycle as cycle may be non-trivial.
+
+                if (cpu.halt)
+                {
+                    break;
+                }
+            }
+        }
+
         [TestMethod]
         public void StartupTest()
         {
@@ -33,7 +66,7 @@ namespace NesTests.ProcessorTests.ProcessorIntegrationTests
             instructionReader.AddInstruction(add2);
 
             cpu.DumpInfo = true;
-            cpu.Start();
+            ExecutionLoop(cpu);
         }
     }
 }

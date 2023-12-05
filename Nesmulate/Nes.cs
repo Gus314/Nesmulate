@@ -5,6 +5,7 @@ using Nesmulate.Picture;
 using Nesmulate.Processing;
 using Nesmulate.Processing.InstructionReading;
 using Nesmulate.Utilities;
+using System;
 
 namespace Nesmulate
 {
@@ -46,10 +47,42 @@ namespace Nesmulate
             ppu = new PPU();
         }
 
+        private void ExecutionLoop()
+        {
+            // Load reset vector.
+            var upperPC = cpu.Memory.Entries[0xFFFD];
+            var lowerPC = cpu.Memory.Entries[0xFFFC];
+            cpu.Registers.ProgramCounter = (ushort)(upperPC << 8 | lowerPC);
+
+            var lastCycle = DateTime.Now.Ticks;
+
+            // TODO: Determine speed and read up on this.
+            while (true)
+            {
+                var clockSpeed = 21.477272e6; // NTSC MHZ.
+                var timeDelta = (1.0 / clockSpeed);
+                var tps = TimeSpan.TicksPerSecond;
+                var tickWait = (long)(timeDelta * tps);
+
+                var nextCycle = DateTime.Now.Ticks > (lastCycle + tickWait);
+                if (!nextCycle)
+                {
+                    continue;
+                }
+
+                cpu.CycleCPU();
+                lastCycle = DateTime.Now.Ticks; // Run after not before cycle as cycle may be non-trivial.
+
+                if (cpu.halt)
+                {
+                    break;
+                }
+            }
+        }
+
         public void Start()
         {
-            // TODO: Initialise memory.
-            cpu.Start();
+            ExecutionLoop();
         }
     }
 }
