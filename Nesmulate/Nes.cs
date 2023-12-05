@@ -71,6 +71,8 @@ namespace Nesmulate
                 }
 
                 cpu.CycleCPU();
+                ppu.CyclePPU();
+                apu.CycleAPU();
                 lastCycle = DateTime.Now.Ticks; // Run after not before cycle as cycle may be non-trivial.
 
                 if (cpu.halt)

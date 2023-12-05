@@ -24,6 +24,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="APUTests\" />
+    <Folder Include="PPUTests\" />
     <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Arithmetic\" />
     <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Branches\" />
     <Folder Include="ProcessorTests\ProcessorUnitTests\Instructions\Calls\" />

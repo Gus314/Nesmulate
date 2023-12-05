@@ -8,5 +8,9 @@ namespace Nesmulate.Audio
 {
     public class APU
     {
+        public void CycleAPU()
+        {
+            ;
+        }
     }
 }

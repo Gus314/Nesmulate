@@ -8,5 +8,9 @@ namespace Nesmulate.Picture
 {
     public class PPU
     {
+        public void CyclePPU()
+        {
+            ;
+        }
     }
 }
